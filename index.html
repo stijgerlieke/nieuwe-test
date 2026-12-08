@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feedback Challenge</title>
+<meta name="theme-color" content="#097969">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><h1>Feedback Challenge</h1><p id="topSubtitle"></p></header>
+<main>
+<section id="welcomeScreen" class="card">
+  <p id="welcomeEyebrow" class="eyebrow"></p>
+  <h2 id="welcomeTitle"></h2>
+  <p id="welcomeText"></p>
+  <label id="nameLabel" for="participantName"></label>
+  <input id="participantName" type="text" autocomplete="off">
+  <p id="languageLabel" class="label"></p>
+  <div class="row">
+    <button type="button" class="language-card selected" data-lang="nl"><span class="flag" role="img">🇳🇱</span> NL</button>
+    <button type="button" class="language-card" data-lang="en"><span class="flag" role="img">🇬🇧</span> EN</button>
+    <button type="button" class="language-card" data-lang="pl"><span class="flag" role="img">🇵🇱</span> PL</button>
+    <button type="button" class="language-card" data-lang="hu"><span class="flag" role="img">🇭🇺</span> HU</button>
+  </div>
+  <p id="gameLabel" class="label"></p>
+  <div class="grid">
+    <button type="button" class="game-card selected" data-game="aa"><b>AA</b><span id="aaDescription"></span></button>
+    <button type="button" class="game-card" data-game="geometry"><b>Geometry Dash</b><span id="geometryDescription"></span></button>
+    <button type="button" class="game-card" data-game="flappy"><b>Flappy Bird</b><span id="flappyDescription"></span></button>
+    <button type="button" class="game-card" data-game="form"><b id="formTitle"></b><span id="formDescription"></span></button>
+  </div>
+  <button type="button" id="startBtn" class="primary"></button>
+  <p id="privacyNote" class="small"></p>
+</section>
+
+<section id="gameScreen" class="card hidden">
+  <div class="head">
+    <div><p id="roundEyebrow" class="eyebrow"></p><h2 id="roundTitle"></h2></div>
+    <div class="pills"><span id="progressCount">1/5</span><span id="timerPill">⏱ 5:00</span></div>
+  </div>
+  <div class="bar"><div id="progressBar"></div></div>
+  <p id="gameInstruction" class="small"></p>
+  <div id="gameStage" class="stage">
+    <canvas id="gameCanvas" width="720" height="360" aria-label="game"></canvas>
+    <div id="gameOverlay" class="overlay">
+      <div id="overlayEmoji">🎮</div>
+      <h3 id="overlayTitle"></h3>
+      <p id="overlayText"></p>
+      <button type="button" id="playBtn" class="primary"></button>
+    </div>
+  </div>
+  <div id="gameControls" class="controls">
+    <button type="button" id="actionBtn" class="primary"></button>
+    <p id="gameHint" class="small"></p>
+  </div>
+  <div id="feedbackBox" class="hidden">
+    <p id="feedbackEyebrow" class="eyebrow"></p>
+    <h3 id="questionText"></h3>
+    <textarea id="answerInput" rows="5"></textarea>
+    <p id="answerHint" class="small"></p>
+    <button type="button" id="nextBtn" class="primary"></button>
+  </div>
+</section>
+
+<section id="finishScreen" class="card hidden">
+  <p id="finishEyebrow" class="eyebrow"></p>
+  <h2 id="finishTitle"></h2>
+  <p id="finishText"></p>
+  <p id="finishSummary" class="small"></p>
+</section>
+</main>
+<footer><p id="footerText"></p></footer>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js')
+    .then(() => console.log('Service worker geregistreerd'))
+    .catch(err => console.error('Service worker fout:', err));
+}
+</script>
+<script src="app.js"></script>
+</body>
+</html>
