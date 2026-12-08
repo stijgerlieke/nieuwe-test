@@ -392,16 +392,3 @@
       URL.revokeObjectURL(link.href);
     });
     $("finishScreen").appendChild(dl);
-  }
-let success=false;
-    if(client){try{const {error}=await client.functions.invoke("submit-feedback",{body:payload});if(error)throw error;success=true}catch(err){console.error("Supabase submit error:",err);}}
-    if(!success){btn.disabled=false;btn.textContent=t().next;alert(t().sendError);return;}
-    const x=t();
-    clearInterval(timerId);$("gameScreen").classList.add("hidden");$("finishScreen").classList.remove("hidden");$("finishTitle").textContent=x.finish;$("finishText").textContent=x.done;$("finishSummary").textContent=`${$("participantName").value.trim()} • ${game==="form"?x.formOnlySummary:game==="aa"?"AA":game==="geometry"?"Geometry Dash":"Flappy Bird"} • ${x.feedbackCount}`;
-  }
-})();
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js');
-  });
-}
